@@ -1,0 +1,12 @@
+{
+  "name": "ahorcado-del-oeste",
+  "version": "1.0.0",
+  "description": "Ahorcado para 4 o 5 jugadores: el celular manda la palabra, la pantalla grande emite el juego.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js 3500",
+    "dev": "node server.js 3500"
+  },
+  "private": true,
+  "license": "MIT"
+}

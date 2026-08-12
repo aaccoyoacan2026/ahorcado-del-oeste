@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Ahorcado! — Pantalla</title>
+<link rel="stylesheet" href="css/comun.css">
+<link rel="stylesheet" href="css/pantalla.css">
+</head>
+<body>
+<div id="marco">
+  <div id="escenario">
+
+    <!-- ============ FONDO: desierto del oeste ============ -->
+    <svg id="fondo" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4fb3e8"/><stop offset="55%" stop-color="#8fd3f4"/><stop offset="100%" stop-color="#d9eefb"/>
+        </linearGradient>
+        <linearGradient id="gRoca" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e2a06a"/><stop offset="100%" stop-color="#b1673a"/>
+        </linearGradient>
+        <linearGradient id="gRoca2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d08d59"/><stop offset="100%" stop-color="#96552e"/>
+        </linearGradient>
+        <linearGradient id="gArena" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6d5a0"/><stop offset="100%" stop-color="#e0a765"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1600" height="900" fill="url(#gCielo)"/>
+
+      <!-- nubes -->
+      <g id="nubes" fill="#ffffff" opacity=".92">
+        <g class="nube n1">
+          <ellipse cx="300" cy="120" rx="90" ry="38"/><ellipse cx="370" cy="105" rx="70" ry="42"/><ellipse cx="240" cy="132" rx="60" ry="28"/>
+        </g>
+        <g class="nube n2">
+          <ellipse cx="1050" cy="90" rx="110" ry="40"/><ellipse cx="1130" cy="78" rx="72" ry="44"/><ellipse cx="980" cy="104" rx="66" ry="30"/>
+        </g>
+        <g class="nube n3" opacity=".8">
+          <ellipse cx="700" cy="60" rx="80" ry="26"/><ellipse cx="760" cy="52" rx="56" ry="30"/>
+        </g>
+      </g>
+
+      <!-- mesetas lejanas -->
+      <g opacity=".75">
+        <path d="M0 470 L60 300 L120 300 L170 470 Z" fill="url(#gRoca2)"/>
+        <path d="M1240 470 L1300 250 L1420 250 L1450 320 L1560 320 L1600 470 Z" fill="url(#gRoca2)"/>
+      </g>
+      <path d="M0 480 L90 330 L200 350 L300 300 L380 480 Z" fill="url(#gRoca)"/>
+      <path d="M1180 480 L1250 300 L1380 290 L1440 350 L1600 330 L1600 480 Z" fill="url(#gRoca)"/>
+
+      <!-- suelo -->
+      <path d="M0 470 Q 400 440 800 470 Q 1200 500 1600 465 L1600 900 L0 900 Z" fill="url(#gArena)"/>
+      <path d="M250 900 Q 520 700 700 560 Q 780 500 900 486 Q 700 520 560 620 Q 430 720 330 900 Z" fill="#eab873" opacity=".7"/>
+
+      <!-- pueblo -->
+      <g opacity=".95">
+        <rect x="700" y="392" width="120" height="86" fill="#c2884d" stroke="#7d4e26" stroke-width="4"/>
+        <path d="M694 392 L760 356 L826 392 Z" fill="#8a5a2b"/>
+        <rect x="738" y="430" width="44" height="48" fill="#6b421f"/>
+        <text x="760" y="416" font-family="Georgia, serif" font-size="18" fill="#4a2c11" text-anchor="middle">SALOON</text>
+        <rect x="840" y="404" width="104" height="74" fill="#cf9457" stroke="#7d4e26" stroke-width="4"/>
+        <path d="M834 404 L892 372 L950 404 Z" fill="#8a5a2b"/>
+        <text x="892" y="428" font-family="Georgia, serif" font-size="14" fill="#4a2c11" text-anchor="middle">SHERIFF</text>
+        <rect x="866" y="438" width="34" height="40" fill="#6b421f"/>
+      </g>
+
+      <!-- cactus -->
+      <g stroke="#1d6b3a" stroke-width="10" fill="#2f9e5a" stroke-linejoin="round">
+        <g transform="translate(60,560) scale(1.25)">
+          <rect x="-16" y="-90" width="32" height="180" rx="16"/>
+          <path d="M-16 -30 h-34 a12 12 0 0 0 -12 12 v30 a12 12 0 0 0 12 12 h6" fill="none"/>
+          <path d="M16 -50 h30 a12 12 0 0 1 12 12 v40 a12 12 0 0 1 -12 12 h-4" fill="none"/>
+        </g>
+        <g transform="translate(1500,600) scale(1.05)">
+          <rect x="-16" y="-90" width="32" height="180" rx="16"/>
+          <path d="M-16 -20 h-30 a12 12 0 0 0 -12 12 v26 a12 12 0 0 0 12 12 h6" fill="none"/>
+        </g>
+        <g transform="translate(1050,505) scale(.6)" opacity=".95">
+          <rect x="-16" y="-90" width="32" height="180" rx="16"/>
+          <path d="M16 -40 h26 a12 12 0 0 1 12 12 v30 a12 12 0 0 1 -12 12 h-4" fill="none"/>
+        </g>
+      </g>
+
+      <!-- tumba -->
+      <g transform="translate(80,760)">
+        <path d="M-34 60 v-52 a34 34 0 0 1 68 0 v52 z" fill="#b9b6ac" stroke="#8e8b82" stroke-width="4"/>
+        <rect x="-20" y="4" width="40" height="7" fill="#8e8b82"/><rect x="-6" y="-8" width="10" height="34" fill="#8e8b82"/>
+      </g>
+
+      <!-- rueda de carreta rodando -->
+      <g id="rodante" opacity=".85">
+        <g transform="translate(0,0)">
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#8a5a2b" stroke-width="7"/>
+          <path d="M-24 0 H24 M0 -24 V24 M-17 -17 L17 17 M-17 17 L17 -17" stroke="#8a5a2b" stroke-width="4"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- ============ LETRERO PRINCIPAL ============ -->
+    <div id="rotulo">
+      <div class="cuerdas"><span></span><span></span></div>
+      <div class="tabla madera"><span class="letrero">¡AHORCADO!</span></div>
+    </div>
+
+    <!-- ============ HORCA + PERSONAJE ============ -->
+    <svg id="horca" viewBox="0 0 520 780" aria-hidden="true">
+      <defs>
+        <linearGradient id="gMadera" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c48b52"/><stop offset="50%" stop-color="#a9713c"/><stop offset="100%" stop-color="#7d4e26"/>
+        </linearGradient>
+        <linearGradient id="gSombrero" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9c6a3c"/><stop offset="100%" stop-color="#6c4520"/>
+        </linearGradient>
+        <radialGradient id="gCuerpo" cx="35%" cy="28%" r="80%">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e3e6ea"/>
+        </radialGradient>
+      </defs>
+
+      <!-- tarima -->
+      <g>
+        <rect x="0" y="690" width="360" height="26" fill="url(#gMadera)" stroke="#5c3617" stroke-width="5"/>
+        <rect x="14" y="716" width="332" height="18" fill="#8a5a2b" stroke="#5c3617" stroke-width="4"/>
+        <path d="M40 716 v18 M110 716 v18 M180 716 v18 M250 716 v18 M320 716 v18" stroke="#5c3617" stroke-width="3"/>
+      </g>
+      <!-- postes -->
+      <rect x="58" y="104" width="38" height="590" fill="url(#gMadera)" stroke="#5c3617" stroke-width="5"/>
+      <rect x="54" y="80" width="336" height="32" rx="6" fill="url(#gMadera)" stroke="#5c3617" stroke-width="5"/>
+      <polygon points="100,152 168,116 100,116" fill="#a9713c" stroke="#5c3617" stroke-width="5"/>
+      <!-- cuerda -->
+      <g stroke="#d9b06a" stroke-width="9" fill="none" stroke-linecap="round">
+        <path d="M352 112 V 196"/>
+        <ellipse cx="352" cy="220" rx="27" ry="24" stroke-width="10"/>
+      </g>
+      <path d="M338 190 h28 v14 h-28 z" fill="#b98f4d" stroke="#96702f" stroke-width="3"/>
+
+      <!-- PERSONAJE (aparece por partes) -->
+      <g id="figura">
+        <!-- 5. pie derecho / 6. pie izquierdo (detrás del torso) -->
+        <g class="parte" id="parte-pieDerecho">
+          <g transform="translate(318,498)">
+            <rect x="-22" y="0" width="42" height="54" rx="12" fill="#8a5124" stroke="#5c3617" stroke-width="5"/>
+            <path d="M-22 40 h-18 a10 10 0 0 0 -10 10 v6 a8 8 0 0 0 8 8 h42 a10 10 0 0 0 10 -10 v-14 z" fill="#9c5f2c" stroke="#5c3617" stroke-width="5"/>
+            <rect x="-52" y="58" width="72" height="10" rx="5" fill="#4e2c11"/>
+          </g>
+        </g>
+        <g class="parte" id="parte-pieIzquierdo">
+          <g transform="translate(386,498)">
+            <rect x="-20" y="0" width="42" height="54" rx="12" fill="#8a5124" stroke="#5c3617" stroke-width="5"/>
+            <path d="M22 40 h18 a10 10 0 0 1 10 10 v6 a8 8 0 0 1 -8 8 h-42 a10 10 0 0 1 -10 -10 v-14 z" fill="#9c5f2c" stroke="#5c3617" stroke-width="5"/>
+            <rect x="-20" y="58" width="72" height="10" rx="5" fill="#4e2c11"/>
+          </g>
+        </g>
+
+        <!-- 3. mano derecha (izquierda del espectador) -->
+        <g class="parte" id="parte-manoDerecha">
+          <ellipse cx="288" cy="452" rx="30" ry="34" fill="url(#gCuerpo)" stroke="#b9c0c8" stroke-width="5"/>
+        </g>
+        <!-- 4. mano izquierda -->
+        <g class="parte" id="parte-manoIzquierda">
+          <ellipse cx="416" cy="452" rx="30" ry="34" fill="url(#gCuerpo)" stroke="#b9c0c8" stroke-width="5"/>
+        </g>
+
+        <!-- 2. torso -->
+        <g class="parte" id="parte-torso">
+          <path d="M352 352 c-34 0 -56 26 -56 62 v58 c0 34 24 58 56 58 s56 -24 56 -58 v-58 c0 -36 -22 -62 -56 -62 z"
+                fill="url(#gCuerpo)" stroke="#b9c0c8" stroke-width="5"/>
+        </g>
+
+        <!-- 1. cabeza con sombrero -->
+        <g class="parte" id="parte-cabeza">
+          <ellipse cx="352" cy="306" rx="66" ry="74" fill="url(#gCuerpo)" stroke="#b9c0c8" stroke-width="5"/>
+          <ellipse cx="330" cy="296" rx="7" ry="9" fill="#2f2a26"/>
+          <ellipse cx="374" cy="296" rx="7" ry="9" fill="#2f2a26"/>
+          <path d="M336 330 q16 12 32 0" stroke="#8d949c" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- paliacate -->
+          <path d="M306 358 q46 26 92 0 q6 22 -12 30 q-34 14 -68 0 q-18 -8 -12 -30 z" fill="#d8362a" stroke="#a3241b" stroke-width="4"/>
+          <path d="M330 384 l-16 26 l22 -8 z" fill="#c22d22"/>
+          <!-- sombrero -->
+          <ellipse cx="352" cy="252" rx="104" ry="26" fill="url(#gSombrero)" stroke="#4e3116" stroke-width="5"/>
+          <path d="M296 250 c0 -44 12 -66 56 -66 s56 22 56 66 c-18 10 -94 10 -112 0 z" fill="url(#gSombrero)" stroke="#4e3116" stroke-width="5"/>
+          <path d="M294 246 q58 16 116 0 l0 10 q-58 16 -116 0 z" fill="#4e3116" opacity=".8"/>
+          <circle cx="316" cy="240" r="6" fill="#f3b23c"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- ============ CINTA SUPERIOR: categoría / pista / vidas ============ -->
+    <div id="cinta">
+      <div class="bloque madera" id="cajaCategoria">
+        <span class="etiqueta">CATEGORÍA</span>
+        <strong id="txtCategoria">—</strong>
+      </div>
+      <div class="bloque madera" id="cajaPista">
+        <span class="etiqueta">PISTA</span>
+        <strong id="txtPista">—</strong>
+      </div>
+      <div class="bloque madera" id="cajaVidas">
+        <span class="etiqueta">VIDAS</span>
+        <div id="vidas"></div>
+      </div>
+    </div>
+
+    <!-- ============ TABLERO ============ -->
+    <div id="panel" class="madera">
+      <div id="zonaPalabra">
+        <div id="tablero"></div>
+      </div>
+      <div id="zonaAbecedario">
+        <div class="tituloPanel letrero">LETRAS USADAS</div>
+        <div id="abecedario"></div>
+      </div>
+    </div>
+
+    <!-- ============ MARCADOR ============ -->
+    <div id="marcador"></div>
+
+    <!-- ============ AVISOS ============ -->
+    <div id="capa" class="oculto">
+      <div id="avisoCaja">
+        <div id="avisoTitulo" class="letrero">GANADOR</div>
+        <div id="avisoTexto"></div>
+        <div id="avisoPie"></div>
+      </div>
+    </div>
+
+    <div id="espera">
+      <div class="madera" id="esperaCaja">
+        <div class="letrero" style="font-size:46px">Sala <span id="txtSala">MESA1</span></div>
+        <p>Desde el celular abre el <b>control</b> y manda la palabra:</p>
+        <div id="urlControl" class="url">…</div>
+        <div id="esperaError" class="oculto"></div>
+        <p class="chico">La pantalla se actualiza sola. Puedes poner pantalla completa con la tecla <b>F</b>. Modo: <b id="txtModo">…</b></p>
+      </div>
+    </div>
+
+    <canvas id="confeti" width="1600" height="900"></canvas>
+
+    <div id="letraGrande"></div>
+  </div>
+</div>
+
+<div id="ayuda">F: pantalla completa · S: sonido · sala <b id="salaChica"></b></div>
+
+<script src="js/motor.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/red.js"></script>
+<script src="js/pantalla.js"></script>
+</body>
+</html>

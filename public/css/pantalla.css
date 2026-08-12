@@ -1,0 +1,283 @@
+/* ================================================================
+   PANTALLA DE PROYECCIÓN — lienzo fijo de 1600x900 escalado por JS
+   ================================================================ */
+
+html, body { height: 100%; overflow: hidden; background: #0d1b24; }
+
+#marco { position: fixed; inset: 0; overflow: hidden; }
+
+#escenario {
+  position: absolute; left: 50%; top: 50%;
+  width: 1600px; height: 900px;
+  --esc: scale(1);
+  transform: translate(-50%, -50%) var(--esc);
+  transform-origin: center center;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 0 60px rgba(0,0,0,.6);
+}
+#escenario.temblor { animation: temblor .5s ease-in-out; }
+@keyframes temblor {
+  0%,100% { transform: translate(-50%, -50%) var(--esc); }
+  15% { transform: translate(calc(-50% - 14px), calc(-50% + 6px)) var(--esc) rotate(-.4deg); }
+  35% { transform: translate(calc(-50% + 12px), calc(-50% - 8px)) var(--esc) rotate(.4deg); }
+  55% { transform: translate(calc(-50% - 9px), calc(-50% + 4px)) var(--esc); }
+  80% { transform: translate(calc(-50% + 6px), calc(-50% - 3px)) var(--esc); }
+}
+
+#fondo { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.nube { animation: derivar linear infinite; }
+.n1 { animation-duration: 90s; }
+.n2 { animation-duration: 130s; }
+.n3 { animation-duration: 70s; }
+@keyframes derivar {
+  from { transform: translateX(-380px); }
+  to   { transform: translateX(1750px); }
+}
+
+#rodante { animation: rodar 17s linear infinite; }
+@keyframes rodar {
+  0%   { transform: translate(-60px, 700px) rotate(0deg); opacity: 0; }
+  6%   { opacity: .85; }
+  94%  { opacity: .85; }
+  100% { transform: translate(1660px, 700px) rotate(1440deg); opacity: 0; }
+}
+
+/* ---------------- letrero principal ---------------- */
+#rotulo { position: absolute; left: 46px; top: 0; width: 430px; }
+#rotulo .cuerdas { position: relative; height: 34px; }
+#rotulo .cuerdas span {
+  position: absolute; top: 0; width: 6px; height: 34px;
+  background: repeating-linear-gradient(45deg, var(--cuerda) 0 5px, #b98f4d 5px 10px);
+}
+#rotulo .cuerdas span:first-child { left: 60px; transform: rotate(9deg); }
+#rotulo .cuerdas span:last-child { right: 60px; transform: rotate(-9deg); }
+#rotulo .tabla {
+  border-radius: 18px; padding: 10px 0 16px; text-align: center;
+  transform-origin: top center; animation: colgar 6s ease-in-out infinite;
+}
+#rotulo .tabla span { font-size: 58px; }
+@keyframes colgar {
+  0%,100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+/* ---------------- horca ---------------- */
+#horca { position: absolute; left: 30px; top: 132px; width: 520px; height: 780px; }
+#figura { transform-origin: 352px 200px; animation: mecer 5.5s ease-in-out infinite; }
+@keyframes mecer {
+  0%,100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+#horca.derrota #figura { animation: mecerFuerte 1.6s ease-in-out infinite; }
+@keyframes mecerFuerte {
+  0%,100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+#horca.victoria #figura { animation: brincar .55s ease-in-out infinite; }
+@keyframes brincar {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-34px) rotate(-3deg); }
+}
+
+.parte { opacity: 0; transform: scale(.2); transform-box: fill-box; transform-origin: center; }
+.parte.viva { animation: aparecer .55s cubic-bezier(.22,1.5,.36,1) forwards; }
+@keyframes aparecer {
+  0%   { opacity: 0; transform: scale(.2) rotate(-14deg); }
+  60%  { opacity: 1; transform: scale(1.16) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* ---------------- cinta superior ---------------- */
+#cinta { position: absolute; left: 570px; top: 18px; width: 1000px; display: flex; gap: 14px; align-items: stretch; }
+#cinta .bloque {
+  border-radius: 14px; padding: 8px 16px; color: var(--hueso);
+  display: flex; flex-direction: column; justify-content: center; min-height: 74px;
+}
+#cinta .etiqueta { font-family: var(--fuente-titulo); font-size: 15px; letter-spacing: .16em; opacity: .78; }
+#cinta strong { font-family: var(--fuente-titulo); font-size: 26px; line-height: 1.1; }
+#cajaCategoria { flex: 0 0 300px; }
+#cajaPista { flex: 1 1 auto; overflow: hidden; }
+#cajaVidas { flex: 0 0 250px; }
+#vidas { display: flex; gap: 6px; font-size: 30px; line-height: 1; }
+#vidas span { filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); transition: transform .2s; }
+#vidas span.ida { opacity: .35; filter: grayscale(1); transform: scale(.82); }
+
+/* ---------------- panel del tablero ---------------- */
+#panel {
+  position: absolute; left: 570px; top: 108px; width: 1000px; height: 588px;
+  border-radius: 22px; padding: 16px; display: flex; gap: 14px;
+}
+#panel::before {
+  content: ""; position: absolute; inset: 8px; border-radius: 16px;
+  border: 3px solid rgba(255,255,255,.12); pointer-events: none;
+}
+#zonaPalabra {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.16); border-radius: 14px; padding: 10px;
+}
+#tablero {
+  --ficha: 66px;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center;
+  gap: calc(var(--ficha) * .34) calc(var(--ficha) * .55);
+  width: 100%; max-height: 100%;
+}
+.palabra { display: flex; flex-wrap: nowrap; gap: calc(var(--ficha) * .12); }
+.ficha {
+  width: var(--ficha); height: calc(var(--ficha) * 1.28);
+  border-radius: calc(var(--ficha) * .16);
+  display: grid; place-items: center;
+  padding-top: calc(var(--ficha) * .16);
+  font-family: var(--fuente-titulo); font-size: calc(var(--ficha) * .72); font-weight: 700;
+  position: relative; flex: 0 0 auto; line-height: 1;
+}
+.ficha::after {
+  content: ""; position: absolute; top: calc(var(--ficha) * .08); left: calc(var(--ficha) * .12);
+  width: calc(var(--ficha) * .09); height: calc(var(--ficha) * .09);
+  border-radius: 50%; background: rgba(0,0,0,.28);
+  box-shadow: calc(var(--ficha) * .55) 0 0 rgba(0,0,0,.28);
+}
+.ficha.tapada {
+  background: linear-gradient(180deg, #6b4220, #4e2f14);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.12), inset 0 -4px 0 rgba(0,0,0,.3);
+  border: 2px solid #3d240f;
+}
+.ficha.tapada::after { background: rgba(255,255,255,.22); }
+.ficha.abierta {
+  background: linear-gradient(180deg, #ffffff, #efe6d2);
+  color: #1f4f80; border: 2px solid #cbbfa5;
+  box-shadow: 0 4px 0 rgba(0,0,0,.25);
+}
+.ficha.signo { background: transparent; border: none; box-shadow: none; color: var(--hueso); }
+.ficha.signo::after { display: none; }
+.ficha.nueva { animation: voltear .6s ease-out; }
+@keyframes voltear {
+  0% { transform: rotateY(90deg) scale(.8); background: #ffd680; }
+  55% { transform: rotateY(0) scale(1.18); background: #ffe9b0; }
+  100% { transform: none; }
+}
+
+/* ---------------- abecedario ---------------- */
+#zonaAbecedario {
+  flex: 0 0 262px; background: rgba(0,0,0,.16); border-radius: 14px; padding: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tituloPanel { text-align: center; font-size: 22px; background: rgba(0,0,0,.25); border-radius: 8px; padding: 4px 0; }
+#abecedario { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; flex: 1 1 auto; }
+.tecla {
+  position: relative; border-radius: 8px; display: grid; place-items: center;
+  font-family: var(--fuente-titulo); font-size: 26px;
+  background: linear-gradient(180deg, #f7f0e0, #e3d7bd); color: #6d5a3c;
+  border: 2px solid #c3b393; box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+.tecla.acierto { background: linear-gradient(180deg, #63cf8b, #2f9e5a); color: #fff; border-color: #1e6b3c; }
+.tecla.error { color: #b8342a; }
+.tecla.error::after {
+  content: "✕"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: #d8362a; font-size: 30px; font-weight: 900; text-shadow: 0 0 6px rgba(255,255,255,.9);
+}
+.tecla.marcada { animation: sello .45s ease-out; }
+@keyframes sello {
+  0% { transform: scale(1.6) rotate(-10deg); }
+  100% { transform: none; }
+}
+
+/* ---------------- marcador ---------------- */
+#marcador {
+  position: absolute; left: 570px; top: 712px; width: 1000px; height: 168px;
+  display: flex; gap: 12px; align-items: stretch; justify-content: center;
+}
+.jugador {
+  flex: 1 1 0; min-width: 0; border-radius: 16px; padding: 10px 8px;
+  background: linear-gradient(180deg, #a9713c, #6f4321);
+  border: 3px solid #4e2f14; color: var(--hueso);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: 0 5px 0 rgba(0,0,0,.3); position: relative; transition: transform .2s;
+}
+.jugador .nombre {
+  font-family: var(--fuente-titulo); font-size: 26px; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.jugador .puntos { font-family: var(--fuente-titulo); font-size: 40px; color: var(--oro); text-shadow: 0 2px 0 #6b4b12; }
+.jugador .detalle { font-size: 15px; opacity: .8; }
+.jugador.turno {
+  background: linear-gradient(180deg, #ffd884, #f3b23c); color: #4a2d06;
+  border-color: #a5701a; transform: translateY(-10px) scale(1.04);
+  animation: pulsoTurno 1.6s ease-in-out infinite;
+}
+.jugador.turno .puntos { color: #7a4a06; text-shadow: none; }
+.jugador.turno::before {
+  content: "★ TU TURNO"; position: absolute; top: -16px; font-family: var(--fuente-titulo);
+  font-size: 15px; background: #d8362a; color: #fff; padding: 2px 12px; border-radius: 20px;
+  border: 2px solid #9a2118; white-space: nowrap;
+}
+@keyframes pulsoTurno {
+  0%,100% { box-shadow: 0 5px 0 rgba(0,0,0,.3), 0 0 0 rgba(243,178,60,.7); }
+  50% { box-shadow: 0 5px 0 rgba(0,0,0,.3), 0 0 34px rgba(243,178,60,.95); }
+}
+#marcador .vacio {
+  align-self: center; font-family: var(--fuente-titulo); font-size: 24px; color: #6b4421;
+  background: rgba(255,255,255,.55); border: 3px dashed #8a5a2b; border-radius: 14px; padding: 14px 22px;
+}
+
+/* ---------------- avisos GANADOR / AHORCADO ---------------- */
+#capa {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(0,0,0,.45), rgba(0,0,0,.78)); z-index: 40;
+  animation: aparecerCapa .35s ease-out;
+}
+@keyframes aparecerCapa { from { opacity: 0; } to { opacity: 1; } }
+#avisoCaja { text-align: center; padding: 30px 60px; }
+#avisoTitulo {
+  font-size: 168px; line-height: 1; letter-spacing: .02em;
+  animation: golpe .6s cubic-bezier(.2,1.6,.3,1);
+}
+@keyframes golpe {
+  0% { transform: scale(2.6) rotate(-8deg); opacity: 0; }
+  70% { transform: scale(.92) rotate(2deg); opacity: 1; }
+  100% { transform: none; }
+}
+#capa.gano #avisoTitulo { color: #ffd76a; text-shadow: 0 6px 0 #a5701a, 0 0 46px rgba(255,215,106,.85); }
+#capa.perdio #avisoTitulo { color: #ff6a5c; text-shadow: 0 6px 0 #7a1a12, 0 0 46px rgba(216,54,42,.8); }
+#avisoTexto {
+  margin-top: 18px; font-family: var(--fuente-titulo); font-size: 46px; color: #fff;
+  background: rgba(0,0,0,.35); border-radius: 14px; padding: 10px 26px; display: inline-block;
+}
+#avisoPie { margin-top: 16px; font-size: 26px; color: #ffe9c2; }
+
+/* ---------------- espera ---------------- */
+#espera { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10,25,35,.55); z-index: 30; }
+#esperaCaja { border-radius: 22px; padding: 28px 44px; color: var(--hueso); text-align: center; max-width: 900px; }
+#esperaCaja p { font-size: 24px; margin: 12px 0; }
+#esperaCaja .url {
+  font-family: "Consolas", monospace; font-size: 30px; background: rgba(0,0,0,.35);
+  border-radius: 10px; padding: 10px 18px; word-break: break-all;
+}
+#esperaCaja .chico { font-size: 18px; opacity: .8; }
+#esperaError {
+  margin-top: 14px; font-size: 20px; color: #ffe0dc;
+  background: rgba(216,54,42,.35); border: 2px solid #d8362a;
+  border-radius: 10px; padding: 10px 16px;
+}
+
+/* ---------------- confeti y letra grande ---------------- */
+#confeti { position: absolute; inset: 0; width: 1600px; height: 900px; pointer-events: none; z-index: 45; }
+#letraGrande {
+  position: absolute; left: 0; right: 0; top: 300px; text-align: center; z-index: 44;
+  font-family: var(--fuente-titulo); font-size: 300px; opacity: 0; pointer-events: none;
+}
+#letraGrande.va { animation: letrazo 1s ease-out; }
+@keyframes letrazo {
+  0% { opacity: 0; transform: scale(.4); }
+  25% { opacity: .92; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+#letraGrande.bien { color: #7dffab; text-shadow: 0 0 60px rgba(47,158,90,.9), 0 8px 0 #1e6b3c; }
+#letraGrande.mal { color: #ff8478; text-shadow: 0 0 60px rgba(216,54,42,.9), 0 8px 0 #7a1a12; }
+
+#ayuda {
+  position: fixed; right: 10px; bottom: 8px; z-index: 60;
+  font-size: 12px; color: rgba(255,255,255,.5); font-family: var(--fuente-texto);
+}

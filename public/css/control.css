@@ -1,0 +1,167 @@
+/* ================================================================
+   CONTROL (celular) — quien asigna la palabra y marca aciertos
+   ================================================================ */
+
+body {
+  background:
+    linear-gradient(180deg, #8fd3f4 0, #d9eefb 120px, #f6d5a0 121px, var(--arena-2) 100%) fixed;
+  min-height: 100vh;
+  padding-bottom: 5.6rem;
+}
+
+/* ---------------- cabecera ---------------- */
+#cabecera {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .55rem .7rem;
+  background: linear-gradient(180deg, var(--madera-1), var(--madera-3));
+  border-bottom: 3px solid #3d240f; color: var(--hueso);
+  box-shadow: 0 .3rem .8rem var(--sombra);
+}
+#cabecera .izq, #cabecera .der { display: flex; align-items: center; gap: .4rem; min-width: 0; }
+#tituloSala { font-size: 1.15rem; white-space: nowrap; }
+.pastilla {
+  font-size: .7rem; background: rgba(0,0,0,.3); border-radius: 1rem; padding: .15rem .5rem;
+  white-space: nowrap;
+}
+.pastilla.ok { background: #2f9e5a; }
+.pastilla.mal { background: var(--rojo); }
+#vidasMini { font-size: .8rem; letter-spacing: -.12em; white-space: nowrap; }
+
+#avisoModo {
+  margin: .5rem .7rem 0; padding: .6rem .8rem; border-radius: .7rem;
+  background: #ffe3df; border: 2px solid var(--rojo); color: #7a1a12; font-size: .85rem;
+}
+
+/* ---------------- estructura ---------------- */
+main { padding: .7rem; max-width: 640px; margin: 0 auto; }
+.tab { display: none; flex-direction: column; gap: .7rem; }
+.tab.activa { display: flex; }
+
+.tarjeta {
+  background: rgba(255,255,255,.9);
+  border: 3px solid var(--madera-2); border-radius: 1rem;
+  padding: .8rem; display: flex; flex-direction: column; gap: .5rem;
+  box-shadow: 0 .25rem .6rem rgba(90,55,20,.25);
+}
+.etiqueta {
+  font-family: var(--fuente-titulo); font-size: .78rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--madera-3);
+}
+.mini { font-size: .78rem; color: #6b5334; }
+.fila { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.acciones { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+
+input[type=text], textarea, select {
+  width: 100%; font-family: var(--fuente-titulo); font-size: 1.05rem;
+  padding: .6rem .7rem; border-radius: .6rem; border: 2px solid var(--madera-2);
+  background: #fffdf7; color: var(--tinta); text-transform: uppercase;
+}
+textarea { text-transform: uppercase; resize: vertical; line-height: 1.3; }
+#entradaCategoria, #entradaPista, #entradaJugador, select { text-transform: none; }
+.fila input[type=text] { flex: 1 1 8rem; width: auto; }
+.oculta { filter: blur(7px); }
+
+.btn.chico { font-size: .82rem; padding: .45rem .7rem; border-radius: .5rem; }
+.btn.grande { font-size: 1.25rem; padding: 1rem; }
+
+/* ---------------- estado ---------------- */
+.filaEstado { display: flex; justify-content: space-around; text-align: center; }
+.filaEstado div { display: flex; flex-direction: column; }
+.filaEstado b { font-family: var(--fuente-titulo); font-size: 1.5rem; color: var(--madera-3); }
+.filaEstado small { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: #7a6242; }
+
+.secreto { display: flex; align-items: center; gap: .5rem; }
+.secreto .etiqueta { flex: 0 0 auto; }
+.valorSecreto {
+  flex: 1 1 auto; font-family: var(--fuente-titulo); font-size: 1.1rem;
+  background: #fff6df; border: 2px dashed var(--madera-2); border-radius: .5rem;
+  padding: .4rem .5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.valorSecreto.tapado { filter: blur(6px); }
+#progreso {
+  font-family: var(--fuente-titulo); font-size: 1.05rem; letter-spacing: .18em;
+  word-break: break-word; color: var(--madera-3);
+}
+
+/* ---------------- chips de turno ---------------- */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font-family: var(--fuente-titulo); font-size: .95rem; padding: .45rem .8rem;
+  border-radius: 1.4rem; border: 2px solid var(--madera-2);
+  background: #fff6df; color: var(--madera-3); cursor: pointer;
+}
+.chip.activo {
+  background: linear-gradient(180deg, #ffd884, var(--oro)); border-color: #a5701a;
+  color: #4a2d06; box-shadow: 0 0 0 3px rgba(243,178,60,.4);
+}
+.chip small { opacity: .7; margin-left: .3rem; }
+
+/* ---------------- teclado ---------------- */
+#teclado { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; }
+.k {
+  aspect-ratio: 1 / 1.05; border-radius: .55rem; border: 2px solid #c3b393;
+  background: linear-gradient(180deg, #fffdf5, #ece0c6);
+  font-family: var(--fuente-titulo); font-size: 1.25rem; color: #5a482c;
+  display: grid; place-items: center; cursor: pointer; user-select: none;
+  box-shadow: 0 2px 0 rgba(0,0,0,.2); position: relative;
+}
+.k:active { transform: translateY(2px); box-shadow: none; }
+.k.acierto { background: linear-gradient(180deg, #63cf8b, var(--verde)); color: #fff; border-color: #1e6b3c; }
+.k.error { background: linear-gradient(180deg, #ef6b60, var(--rojo)); color: #fff; border-color: #9a2118; }
+.k.usada { opacity: .8; pointer-events: none; }
+.leyenda { display: flex; align-items: center; gap: .35rem; font-size: .75rem; color: #6b5334; }
+.pt { width: .8rem; height: .8rem; border-radius: 50%; display: inline-block; }
+.pt.acierto { background: var(--verde); }
+.pt.error { background: var(--rojo); }
+
+/* ---------------- jugadores ---------------- */
+.jug {
+  display: flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.9); border: 3px solid var(--madera-2);
+  border-radius: .9rem; padding: .55rem .6rem;
+}
+.jug.turno { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(243,178,60,.35); }
+.jug .nom { flex: 1 1 auto; font-family: var(--fuente-titulo); font-size: 1.05rem; min-width: 0; }
+.jug .nom small { display: block; font-family: var(--fuente-texto); font-size: .7rem; color: #7a6242; }
+.jug .pts { font-family: var(--fuente-titulo); font-size: 1.3rem; color: var(--madera-3); min-width: 2.2rem; text-align: center; }
+.jug button { border: none; background: transparent; font-size: 1.2rem; cursor: pointer; padding: .2rem .35rem; }
+#sugerencias .chip { font-size: .8rem; }
+.reglas { margin: 0; padding-left: 1.1rem; font-size: .88rem; line-height: 1.6; }
+
+.conmutador { display: flex; align-items: center; gap: .6rem; font-size: .95rem; }
+.conmutador input { width: 1.3rem; height: 1.3rem; accent-color: var(--verde); }
+
+.url {
+  font-family: Consolas, monospace; font-size: .85rem; background: #fff6df;
+  border: 2px dashed var(--madera-2); border-radius: .5rem; padding: .5rem; word-break: break-all;
+}
+
+/* ---------------- pestañas ---------------- */
+#pestanas {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: linear-gradient(180deg, var(--madera-1), var(--madera-3));
+  border-top: 3px solid #3d240f; padding-bottom: env(safe-area-inset-bottom);
+}
+#pestanas button {
+  background: transparent; border: none; color: rgba(255,255,255,.72);
+  font-family: var(--fuente-titulo); font-size: .74rem; padding: .5rem 0 .6rem;
+  display: flex; flex-direction: column; align-items: center; gap: .1rem; cursor: pointer;
+}
+#pestanas button span { font-size: 1.35rem; }
+#pestanas button.activa { color: #fff; background: rgba(0,0,0,.25); box-shadow: inset 0 3px 0 var(--oro); }
+
+/* ---------------- aviso flotante ---------------- */
+#aviso {
+  position: fixed; left: 50%; bottom: 5.2rem; transform: translateX(-50%) translateY(1rem);
+  background: #3b2412; color: #fff; padding: .6rem 1rem; border-radius: 2rem;
+  font-size: .9rem; opacity: 0; pointer-events: none; transition: .25s; z-index: 40;
+  max-width: 90vw; text-align: center;
+}
+#aviso.va { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------------- modal ---------------- */
+#modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.modalCaja { border-radius: 1rem; padding: 1rem; color: var(--hueso); width: min(100%, 26rem); display: flex; flex-direction: column; gap: .6rem; }
+.modalCaja p { margin: 0; }

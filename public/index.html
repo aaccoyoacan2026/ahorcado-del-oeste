@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahorcado del Oeste — Inicio</title>
+<link rel="stylesheet" href="css/comun.css">
+<style>
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 50% 0%, var(--cielo-2), var(--cielo-1) 45%, #f5d9a8 46%, var(--arena-1) 100%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 1.2rem;
+  }
+  h1 { font-size: clamp(2rem, 7vw, 3.4rem); margin: .4rem 0 0; }
+  .sub { font-family: var(--fuente-titulo); color: var(--madera-3); margin: .2rem 0 1rem; text-align: center; }
+  .hero { width: min(100%, 860px); border-radius: 1rem; overflow: hidden; box-shadow: 0 .8rem 2rem var(--sombra); border: .3rem solid var(--madera-3); }
+  .hero img { width: 100%; display: block; }
+  .tarjetas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); width: min(100%, 860px); margin: 1.4rem 0; }
+  .tarjeta { border-radius: 1rem; padding: 1.1rem; color: var(--hueso); display: flex; flex-direction: column; gap: .6rem; }
+  .tarjeta h2 { font-family: var(--fuente-titulo); margin: 0; font-size: 1.4rem; }
+  .tarjeta p { margin: 0; font-size: .95rem; line-height: 1.4; opacity: .95; }
+  .fila { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  input[type=text] {
+    font-family: var(--fuente-titulo); font-size: 1.1rem; text-transform: uppercase;
+    padding: .6rem .7rem; border-radius: .6rem; border: 2px solid var(--madera-3);
+    background: var(--hueso); color: var(--tinta); width: 8rem; text-align: center;
+  }
+  a.btn { text-decoration: none; display: inline-block; }
+  .urls { width: min(100%, 860px); background: rgba(255,255,255,.75); border: .2rem dashed var(--madera-2); border-radius: 1rem; padding: 1rem; font-size: .9rem; }
+  .urls code { background: #fff5e0; padding: .15rem .4rem; border-radius: .3rem; }
+  ol { margin: .4rem 0 0 1.1rem; padding: 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1 class="letrero" style="color:var(--madera-2);text-shadow:0 .15rem 0 #fff3;">¡AHORCADO!</h1>
+  <p class="sub">Juego de mesa para 4 o 5 jugadores · el celular manda, la pantalla grande emite</p>
+
+  <div class="hero"><img src="assets/referencia.png" alt="Escena del juego"></div>
+
+  <div class="tarjetas">
+    <div class="tarjeta madera">
+      <h2>📺 Pantalla del juego</h2>
+      <p>Abre esto en la TV, monitor o proyector que ven todos. Muestra el ahorcado, el tablero y el marcador.</p>
+      <div class="fila">
+        <input type="text" id="sala1" value="MESA1" maxlength="8">
+        <button class="btn chico" id="btnCodigo" title="Código al azar">🎲</button>
+        <a class="btn oro" id="irPantalla" href="pantalla.html?sala=MESA1">Abrir pantalla</a>
+      </div>
+    </div>
+    <div class="tarjeta madera">
+      <h2>📱 Control (quien pone la palabra)</h2>
+      <p>Abre esto en el celular. Desde aquí asignas la palabra, marcas aciertos y errores y llevas los turnos.</p>
+      <div class="fila">
+        <input type="text" id="sala2" value="MESA1" maxlength="8">
+        <a class="btn primario" id="irControl" href="control.html?sala=MESA1">Abrir control</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="urls">
+    <strong>Cómo conectar el celular con la pantalla:</strong>
+    <ol>
+      <li>Abre la <b>pantalla</b> en la TV o el proyector y el <b>control</b> en el celular.</li>
+      <li>Los dos deben usar el <b>mismo código de sala</b>. Con 🎲 sacas un código nuevo si quieres una partida aparte.</li>
+      <li id="paso3">…</li>
+    </ol>
+    <div class="fila" style="margin-top:.6rem">
+      <span class="mini">Dirección del control para copiar al celular:</span>
+    </div>
+    <div><code id="urlControlLista">…</code></div>
+  </div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const salaInicial = (q.get('sala') || 'MESA1').toUpperCase();
+  const s1 = document.getElementById('sala1'), s2 = document.getElementById('sala2');
+  s1.value = s2.value = salaInicial;
+  function sync(origen, otro, enlace, base) {
+    const v = (origen.value || 'MESA1').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    origen.value = v; otro.value = v;
+    document.getElementById('irPantalla').href = 'pantalla.html?sala=' + (v || 'MESA1');
+    document.getElementById('irControl').href = 'control.html?sala=' + (v || 'MESA1');
+  }
+  s1.addEventListener('input', () => sync(s1, s2));
+  s2.addEventListener('input', () => sync(s2, s1));
+
+  document.getElementById('btnCodigo').addEventListener('click', () => {
+    const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let c = '';
+    for (let i = 0; i < 5; i++) c += letras[Math.floor(Math.random() * letras.length)];
+    s1.value = c;
+    sync(s1, s2);
+  });
+
+  const base = location.href.split('?')[0].replace(/[^/]*$/, '');
+  const paso3 = document.getElementById('paso3');
+  const urlLista = document.getElementById('urlControlLista');
+
+  fetch('api/info').then(r => r.ok ? r.json() : Promise.reject()).then(info => {
+    // Servidor local: el celular necesita la IP de la red.
+    paso3.innerHTML = 'Estás jugando en <b>red local</b>: la computadora y el celular deben estar en la <b>misma red Wi‑Fi</b>.';
+    const ip = info.ip[0];
+    urlLista.textContent = ip
+      ? `http://${ip}:${info.puerto}/control.html?sala=${s1.value}`
+      : base + 'control.html?sala=' + s1.value;
+  }).catch(() => {
+    // Hosting estático: funciona desde cualquier lugar con internet.
+    paso3.innerHTML = 'Estás jugando <b>en línea</b>: cualquier celular con internet puede entrar, no hace falta la misma red.';
+    urlLista.textContent = base + 'control.html?sala=' + s1.value;
+  });
+
+  [s1, s2].forEach(i => i.addEventListener('input', () => {
+    const t = urlLista.textContent;
+    urlLista.textContent = t.replace(/\?sala=.*/, '?sala=' + (s1.value || 'MESA1'));
+  }));
+</script>
+</body>
+</html>

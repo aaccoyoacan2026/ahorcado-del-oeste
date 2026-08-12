@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#7d4e26">
+<title>Ahorcado — Control</title>
+<link rel="stylesheet" href="css/comun.css">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+
+<header id="cabecera">
+  <div class="izq">
+    <span class="letrero" id="tituloSala">🤠 MESA1</span>
+    <span id="estadoConexion" class="pastilla">conectando…</span>
+  </div>
+  <div class="der">
+    <span id="vidasMini">❤️❤️❤️❤️❤️❤️</span>
+    <span id="faseMini" class="pastilla">—</span>
+  </div>
+</header>
+
+<div id="avisoModo" class="oculto"></div>
+
+<main>
+  <!-- ================= JUEGO ================= -->
+  <section id="tab-juego" class="tab activa">
+    <div class="tarjeta">
+      <div class="filaEstado">
+        <div><b id="numRonda">0</b><small>ronda</small></div>
+        <div><b id="numFaltan">—</b><small>letras faltan</small></div>
+        <div><b id="numErrores">0/6</b><small>errores</small></div>
+      </div>
+      <div class="secreto">
+        <span class="etiqueta">Palabra secreta</span>
+        <div id="palabraSecreta" class="valorSecreto tapado">— — —</div>
+        <button class="btn chico" id="btnVer">👁 ver</button>
+      </div>
+      <div id="progreso"></div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="etiqueta">Turno — toca para cambiar</div>
+      <div id="chipsTurno" class="chips"></div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="etiqueta">Toca la letra que dijo el jugador</div>
+      <div id="teclado"></div>
+      <div class="leyenda"><span class="pt acierto"></span> acierto <span class="pt error"></span> error</div>
+    </div>
+
+    <div class="tarjeta acciones">
+      <button class="btn oro" id="btnArriesgar">🎯 Arriesgar palabra</button>
+      <button class="btn" id="btnPasar">⏭ Pasar turno</button>
+      <button class="btn" id="btnDeshacer">↩ Deshacer</button>
+      <button class="btn peligro" id="btnRendirse">🏳 Rendirse</button>
+    </div>
+  </section>
+
+  <!-- ================= PALABRA ================= -->
+  <section id="tab-palabra" class="tab">
+    <div class="tarjeta">
+      <div class="etiqueta">Palabra o frase a adivinar</div>
+      <textarea id="entradaFrase" rows="2" placeholder="Ej. TACOS AL PASTOR" maxlength="90" autocapitalize="characters" spellcheck="false"></textarea>
+      <div class="fila">
+        <button class="btn chico" id="btnOcultarFrase">🙈 ocultar</button>
+        <button class="btn chico" id="btnLimpiar">✕ limpiar</button>
+        <span id="conteoFrase" class="mini">0 letras · 0 palabras</span>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="etiqueta">Banco de palabras</div>
+      <div class="fila">
+        <select id="selCategoria"></select>
+        <button class="btn chico oro" id="btnAzar">🎲 al azar</button>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="etiqueta">Categoría (se ve en pantalla)</div>
+      <input type="text" id="entradaCategoria" placeholder="Ej. Comida" maxlength="40">
+      <div class="etiqueta" style="margin-top:.7rem">Pista opcional</div>
+      <input type="text" id="entradaPista" placeholder="Ej. Se come en la calle" maxlength="120">
+      <div class="etiqueta" style="margin-top:.7rem">Errores permitidos</div>
+      <div class="fila" id="filaErrores">
+        <button class="btn chico" data-err="3">3</button>
+        <button class="btn chico" data-err="4">4</button>
+        <button class="btn chico" data-err="5">5</button>
+        <button class="btn chico oro" data-err="6">6</button>
+      </div>
+    </div>
+
+    <button class="btn primario grande" id="btnEnviar">🚀 Mandar a la pantalla</button>
+  </section>
+
+  <!-- ================= JUGADORES ================= -->
+  <section id="tab-jugadores" class="tab">
+    <div class="tarjeta">
+      <div class="etiqueta">Agregar jugador (4 o 5 recomendado)</div>
+      <div class="fila">
+        <input type="text" id="entradaJugador" placeholder="Nombre" maxlength="18">
+        <button class="btn primario" id="btnAgregar">+ Agregar</button>
+      </div>
+      <div class="fila" id="sugerencias"></div>
+    </div>
+    <div id="listaJugadores"></div>
+    <button class="btn peligro" id="btnReiniciarMarcador">♻ Reiniciar marcador</button>
+  </section>
+
+  <!-- ================= MÁS ================= -->
+  <section id="tab-mas" class="tab">
+    <div class="tarjeta">
+      <div class="etiqueta">Reglas de la mesa</div>
+      <label class="conmutador"><input type="checkbox" id="chkPasar"> <span>Pasar el turno cuando falla</span></label>
+      <label class="conmutador"><input type="checkbox" id="chkPista"> <span>Mostrar la pista en pantalla</span></label>
+    </div>
+    <div class="tarjeta">
+      <div class="etiqueta">Puntos</div>
+      <ul class="reglas">
+        <li>Letra correcta: <b>+10</b> por cada vez que aparece</li>
+        <li>Cerrar la palabra: <b>+50</b></li>
+        <li>Arriesgar y acertar: <b>+100</b></li>
+        <li>Arriesgar y fallar: cuesta <b>una vida</b></li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <div class="etiqueta">Pantalla del juego</div>
+      <div id="urlPantalla" class="url">…</div>
+      <a class="btn" id="abrirPantalla" target="_blank">📺 Abrir pantalla aquí</a>
+    </div>
+    <div class="tarjeta">
+      <div class="etiqueta">Sala y conexión</div>
+      <div class="fila">
+        <input type="text" id="entradaSala" maxlength="8">
+        <button class="btn" id="btnCambiarSala">Cambiar</button>
+      </div>
+      <div class="mini">Conexión: <b id="modoMini">…</b></div>
+    </div>
+    <button class="btn peligro" id="btnResetSala">💥 Reiniciar la partida completa</button>
+  </section>
+</main>
+
+<nav id="pestanas">
+  <button data-tab="juego" class="activa"><span>🎮</span>Juego</button>
+  <button data-tab="palabra"><span>✍️</span>Palabra</button>
+  <button data-tab="jugadores"><span>👥</span>Jugadores</button>
+  <button data-tab="mas"><span>⚙️</span>Más</button>
+</nav>
+
+<div id="aviso"></div>
+
+<!-- diálogo de arriesgue -->
+<div id="modal" class="oculto">
+  <div class="modalCaja madera">
+    <div class="letrero" style="font-size:1.3rem">🎯 Arriesgar la palabra</div>
+    <p class="mini">¿Qué dijo <b id="modalJugador">el jugador</b>?</p>
+    <input type="text" id="modalTexto" placeholder="Palabra completa" autocapitalize="characters">
+    <div class="fila">
+      <button class="btn primario" id="modalOk">Enviar</button>
+      <button class="btn" id="modalCancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/motor.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/red.js"></script>
+<script src="js/control.js"></script>
+</body>
+</html>

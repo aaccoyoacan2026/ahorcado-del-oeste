@@ -1,0 +1,21 @@
+# dependencias
+node_modules/
+
+# firebase
+.firebase/
+firebase-debug.log
+database-debug.log
+ui-debug.log
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# temporales
+*.log
+*.zip
+.claude/settings.local.json
+
+# la imagen de referencia ya vive en public/assets/referencia.png
+/Gemini_Generated_Image_*.png
