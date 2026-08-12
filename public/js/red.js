@@ -173,22 +173,50 @@ const Red = (() => {
         return;
       }
 
-      if (!firebase.apps.length) firebase.initializeApp(cfg);
-      const db = firebase.database();
-      refEstado = db.ref('salas/' + sala + '/estado');
+      let db;
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        db = firebase.database();
+        refEstado = db.ref('salas/' + sala + '/estado');
+      } catch (e) {
+        motivoFallo = 'La dirección de la base no es válida: ' + (e.message || e);
+        emitir('conexion', false);
+        emitir('fallo', motivoFallo);
+        return;
+      }
 
-      db.ref('.info/connected').on('value', (s) => emitir('conexion', !!s.val()));
+      let conectado = false;
+      db.ref('.info/connected').on('value', (s) => {
+        conectado = !!s.val();
+        emitir('conexion', conectado);
+      });
+
+      // Si la Realtime Database no existe todavía, el SDK se queda callado:
+      // este aviso explica qué falta en lugar de dejar la pantalla esperando.
+      setTimeout(() => {
+        if (conectado) return;
+        motivoFallo = 'No responde la base de datos. Revisa que Realtime Database esté creada en la consola de Firebase y que databaseURL sea la correcta (ver DESPLIEGUE.md).';
+        emitir('fallo', motivoFallo);
+      }, 8000);
 
       if (rol === 'control') {
         // El control manda: lee una vez para no pisar una partida en curso.
-        const snap = await refEstado.get();
-        const publico = snap.exists() ? sanear(snap.val()) : null;
+        let publico = null;
+        try {
+          const snap = await Promise.race([
+            refEstado.get(),
+            new Promise((_, mal) => setTimeout(() => mal(new Error('tiempo agotado')), 8000)),
+          ]);
+          if (snap.exists()) publico = sanear(snap.val());
+        } catch (e) {
+          // Sin lectura previa se arranca con lo que haya en el celular.
+        }
         const local = cargarLocal();
         miSala = local || adoptar(publico);
         miSala.code = sala;
         listo = true;
         emitir('estado', Motor.estadoPublico(miSala, true));
-        await publicar();
+        try { await publicar(); } catch (e) { /* se reintenta en la próxima acción */ }
       } else {
         refEstado.on('value', (snap) => {
           emitir('estado', sanear(snap.val()));

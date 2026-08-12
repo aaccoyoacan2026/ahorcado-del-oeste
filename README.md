@@ -13,6 +13,8 @@ Funciona de dos maneras con el mismo código, y elige sola la que corresponde:
 | **☁ en línea** | Firebase Realtime Database | jugar desde una URL, cada quien en su red |
 
 Para publicarlo en internet (GitHub + Firebase, paso a paso): **[DESPLIEGUE.md](DESPLIEGUE.md)**.
+Ya publicado queda en `https://ahorcados-77934.web.app/pantalla.html?sala=MESA1` (pantalla) y
+`https://ahorcados-77934.web.app/control.html?sala=MESA1` (control).
 
 ## Cómo iniciarlo en la red local
 
